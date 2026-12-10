@@ -1,0 +1,14 @@
+backend/target/
+backend/data/
+frontend/dist/
+frontend/node_modules/
+data/
+*.mv.db
+*.trace.db
+*.log
+.env
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+.venv/

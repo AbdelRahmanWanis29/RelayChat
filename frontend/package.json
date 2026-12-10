@@ -1,0 +1,30 @@
+{
+  "name": "relaychat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "5.1.2",
+    "tailwindcss": "3.4.19",
+    "vite": "7.3.8",
+    "vitest": "4.0.18"
+  },
+  "overrides": {
+    "vite": {
+      "esbuild": "npm:esbuild-wasm@0.28.2",
+      "rollup": "npm:@rollup/wasm-node@4.70.2"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
