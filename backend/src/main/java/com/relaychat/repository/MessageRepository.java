@@ -1,0 +1,14 @@
+package com.relaychat.repository;
+
+import com.relaychat.entity.Message;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MessageRepository extends JpaRepository<Message, Long> {
+    boolean existsByConversationIdAndSequence(long conversationId, long sequence);
+    Optional<Message> findByConversationIdAndSenderIdAndClientMessageId(long conversationId, long senderId, UUID clientMessageId);
+    List<Message> findByConversationIdAndSequenceGreaterThanOrderBySequence(long conversationId, long after, Pageable page);
+}
