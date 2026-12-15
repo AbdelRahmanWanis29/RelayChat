@@ -10,10 +10,11 @@ Install JDK 21, Maven 3.9+, and Node.js 22.12+ with npm. Run these commands from
 npm ci --prefix frontend
 npm run build --prefix frontend
 mvn -f backend/pom.xml clean package
-java -jar backend/target/relaychat-1.0.0.jar
 ```
 
 On Windows, `./scripts/build.ps1` runs the build and tests using the tools on PATH. The first build needs internet access to fetch dependencies. The finished JAR serves the client and runs without internet access.
+
+On Windows, run `.\scripts\start.cmd --init` once to set up a new database. For every restart, use `.\scripts\start.cmd`. On macOS or Linux, run `java -jar backend/target/relaychat-1.0.0.jar` from the root of the same checkout each time.
 
 - Open `http://localhost:8080` on the server laptop to check startup.
 - Find the laptop's IPv4 address on the shared Wi-Fi using `ipconfig` on Windows or `ipconfig getifaddr en0` on macOS. On Linux use `ip -4 addr`. On each phone, open `http://<laptop-wifi-ip>:8080` and create an account.
@@ -28,7 +29,7 @@ On Windows, `./scripts/build.ps1` runs the build and tests using the tools on PA
 - Use the **Protocol** menu to switch one phone to compact text. Switching reconnects the socket and synchronizes history automatically.
 - Keep the phone screens awake and exercise airplane mode on the Wi-Fi that will be used for assessment.
 
-The database is created in `data/` relative to the server's working directory. Start it again from that same directory to keep the same accounts and history. `PORT` changes the listening port. `RELAY_DB` overrides the H2 JDBC URL. The demo profile uses HTTP on the shared local network. Message bodies are visible to the server and require a trusted network or a TLS deployment.
+The Windows launcher always uses `data/relaychat.mv.db` in this checkout, even when called from another folder. A regular launch reports a missing database and stops. If you already store your data elsewhere, set `RELAY_DB` to the same H2 JDBC URL on each run. Add `IFEXISTS=TRUE` to a file URL to require that the database already exists. `PORT` changes the listening port. The demo uses HTTP on the shared local network. Message bodies are visible to the server and require a trusted network or a TLS deployment.
 
 ## Verify
 
